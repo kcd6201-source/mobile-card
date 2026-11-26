@@ -868,6 +868,13 @@
   <meta name="twitter:description" content="고객님만의 특별한 공간을 만들어 드리겠습니다.">
   <meta name="twitter:image" content="https://kcd6201-source.github.io/mobile-card/jongyoung/preview-v34.jpg">
 
+<style id="promotion-v60-style">
+/* Keep every promotion poster full width, without cropping or side padding. */
+.promotion-grid,.rail.promo-rail-v60{align-items:flex-start;overflow-y:hidden;box-sizing:border-box;}
+.promotion-grid>.promo-card,.rail.promo-rail-v60>.promo{flex:0 0 100%;min-width:0;height:auto;aspect-ratio:var(--poster-ratio,4/3);overflow:hidden;box-sizing:border-box;border:0;background:transparent;}
+.promotion-grid>.promo-card>a,.rail.promo-rail-v60>.promo>a{display:block;width:100%;height:100%;}
+.promotion-grid>.promo-card img,.rail.promo-rail-v60>.promo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
+</style>
 </head>
 
 <body>
@@ -1036,12 +1043,14 @@
 
     <div class="promotion-head">
       <h2 class="section-title">현재 진행중인 프로모션</h2>
-      <div class="promotion-date">26년 9월 기준</div>
+      <div class="promotion-date">행사별 적용 기간은 매장 문의</div>
     </div>
 
     <div class="promotion-grid">
 
-      <article class="promo-card">
+      <article class="promo-card" style="--poster-ratio:1500/1500"><a href="https://www.iloom.com/study-festa/preview.do" target="_blank" rel="noopener noreferrer" aria-label="공부방람회 페스타 상세 보기"><img src="../assets/promo-study-festa-official.jpg" alt="공부방람회 페스타" decoding="async"></a></article>
+<article class="promo-card" style="--poster-ratio:768/768"><a href="https://www.iloom.com/eventNews/event_news_detail.do?no=339&amp;type=EVENT&amp;type2=DOING" target="_blank" rel="noopener noreferrer" aria-label="모션 컬렉션 상세 보기"><img src="../assets/promo-motion-official.jpg" alt="모션 컬렉션" decoding="async"></a></article>
+<article class="promo-card" style="--poster-ratio:1406/1044">
         <a
           href="https://www.iloom.com/eventNews/event_news_detail.do?type=EVENT&amp;no=280"
           target="_blank"
@@ -1052,7 +1061,7 @@
         </a>
       </article>
 
-      <article class="promo-card">
+      <article class="promo-card" style="--poster-ratio:1448/1086">
         <a
           href="https://www.iloom.com/eventNews/event_news_detail.do?type=EVENT&amp;no=313&amp;type2=DOING"
           target="_blank"
@@ -1063,11 +1072,11 @@
         </a>
       </article>
 
-      <article class="promo-card is-unlinked">
+      <article class="promo-card is-unlinked" style="--poster-ratio:1406/1044">
         <img src="../assets/promo-card.webp" alt="롯데 신한 카드 발급 프로모션">
       </article>
 
-      <article class="promo-card">
+      <article class="promo-card" style="--poster-ratio:1448/1086">
         <a
           href="https://www.iloom.com/eventNews/event_news_detail.do?type=EVENT&amp;no=187&amp;type2=DOING"
           target="_blank"
@@ -1228,5 +1237,15 @@
 })();
 </script>
 
+<script id="promotion-v60-script">
+(()=>{for(const rail of document.querySelectorAll('.promotion-grid,.rail.promo-rail-v60')){
+ const cards=[...rail.children].filter(c=>c.matches('.promo-card,.promo'));if(!cards.length)continue;
+ let frame=0;function update(){frame=0;const left=rail.getBoundingClientRect().left;let active=cards[0],best=Infinity;
+ for(const c of cards){const d=Math.abs(c.getBoundingClientRect().left-left);if(d<best){best=d;active=c;}}
+ const h=active.getBoundingClientRect().height,cs=getComputedStyle(rail),pad=parseFloat(cs.paddingTop||0)+parseFloat(cs.paddingBottom||0),bar=Math.max(0,rail.offsetHeight-rail.clientHeight-parseFloat(cs.borderTopWidth||0)-parseFloat(cs.borderBottomWidth||0));
+ if(h>0){const height=Math.ceil(h+pad+bar);if(rail.style.height!==height+'px')rail.style.height=height+'px';}}
+ function schedule(){if(!frame)frame=requestAnimationFrame(update);}rail.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});if('ResizeObserver' in window){const ro=new ResizeObserver(schedule);cards.forEach(c=>ro.observe(c));}schedule();
+}})();
+</script>
 </body>
 </html>
